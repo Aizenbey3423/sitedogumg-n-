@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğum Günün Kutlu Olsun 🎂🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #ffa7a7;
+            --secondary-bg: #74c0ff;
+            --text-dark: #2f2f2f;
+            --accent-pink: #d97878;
+            --accent-blue: #3f85bf;
+            --panel-bg: #2f6a9a;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            background: linear-gradient(to left, var(--primary-bg), var(--secondary-bg));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        h1, h2, p, .Mesaj {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin: 15px 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--accent-pink);
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: var(--accent-blue);
+            font-size: 1.8em;
+        }
+
+        p {
+            color: #4a02ac;
+            font-size: 1.2em;
+        }
+
+        .Mesaj {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        .Mesaj:hover {
+            background-color: #74c0ff;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+
+        .Mesaj:active {
+            transform: scale(0.95);
+        }
+
+        .ClosePanelBtn {
+            background-color: #ff0000;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ClosePanelBtn:hover {
+            background-color: #9d0000;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+
+        .ClosePanelBtn:active {
+            transform: scale(0.95);
+        }
+
+        .panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            padding: 20px;
+            background: var(--panel-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            display: none;
+            z-index: 9999;
+        }
+
+        .panel img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .panel h2 {
+            color: #ffffff;
+            background-color: transparent;
+            font-size: 1.5em;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-size: cover;
+            z-index: 0;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 1;
+                box-shadow: none;
+            }
+            50% {
+                transform: translateY(0);
+                opacity: 0.5;
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0.2;
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            h2 {
+                font-size: 1.5em;
+            }
+            .panel {
+                width: 95%;
+                padding: 15px;
+            }
+            .balloon {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const acBtn = document.querySelector("#acBtn");
+            const kapatBtn = document.querySelector("#kapatBtn");
+            const panel = document.querySelector("#panel");
+
+            if (acBtn && kapatBtn && panel) {
+                acBtn.addEventListener("click", () => {
+                    panel.style.display = "block";
+                });
+
+                kapatBtn.addEventListener("click", () => {
+                    panel.style.display = "none";
+                });
+            }
+
+            // Balon animasyonu
+            const balloonImages = [
+                "https://i.pinimg.com/736x/3d/f3/12/3df312298351b8f16c20663ed6563580.jpg",
+                "https://i.pinimg.com/736x/ac/e5/5a/ace55acbeb9c349f9d78a47f1f68dae3.jpg",
+                "https://i.pinimg.com/736x/d5/bf/a9/d5bfa9f8709e71a657d6bd51db33b925.jpg",
+                "https://i.pinimg.com/736x/5d/d3/36/5dd33631c7906c073734ba4d44f065a1.jpg"
+            ];
+
+            function createBalloon() {
+                const balloon = document.createElement("div");
+                balloon.classList.add("balloon");
+                const randomImage = balloonImages[Math.floor(Math.random() * balloonImages.length)];
+                balloon.style.backgroundImage = `url(${randomImage})`;
+                balloon.style.left = `${Math.random() * 100}vw`;
+                balloon.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                document.body.appendChild(balloon);
+
+                balloon.addEventListener("animationend", () => {
+                    balloon.remove();
+                });
+            }
+
+            setInterval(createBalloon, 800);
+        });
+    </script>
+</head>
+<body>
+    <h1>Doğum Günün Kutlu Olsun Yağmur 🎂🎉</h1>
+    <h2>Yeni Yaşında Mutluluklar!</h2>
+    <p>- Kerem</p>
+    <button id="acBtn" class="Mesaj">Mesajı Görmek İçin Tıkla</button>
+    <div id="panel" class="panel">
+        <h2>“Gerçek olmasam da kalbindeki yerim çok gerçek. Yeni yaşın sana her zaman mutluluk getirsin! 💖” - Shoto</h2>
+        <img src="https://i.pinimg.com/736x/3d/f3/12/3df312298351b8f16c20663ed6563580.jpg" alt="Shoto">
+        <button id="kapatBtn" class="ClosePanelBtn">Kapat</button>
+    </div>
+</body>
+</html>
